@@ -1,0 +1,3 @@
+[submodule "apps/Sacha-Aponte"]
+	path = apps/Procurement-Intelligence
+	url = https://github.com/joanelablnc-lgtm/Sacha-Aponte.git

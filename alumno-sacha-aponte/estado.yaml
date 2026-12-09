@@ -1,0 +1,118 @@
+sesion: 8
+web:
+  estado: "a_medias: HTTP 200 el 09/12/2026; pagina conceptual sin datos, login ni prediccion; repo de origen no identificado"
+  url: https://web-omega-six-v7c2vgocas.vercel.app
+  estado_local: formulario_experimental_validado_con_api_local_sin_despliegue
+datos:
+  estado: "a_medias: tabla compras con RLS documentada; ninguna web lee Supabase ni tiene login o favoritos (revisado 09/12/2026)"
+  url: https://ikedmkwmkqwkgsnthvre.supabase.co
+  tabla_madrid: estado_remoto_no_verificable; sql_y_upsert_preparados_sin_aplicar
+modelo:
+  estado: "a_medias: Render health 200, predict 200 y predict/madrid 200 el 09/12/2026; la web publicada no muestra la prediccion"
+  url: https://sacha-aponte-modelo.onrender.com
+  repo: apps/Sacha-Aponte/modelo
+  modelo_legacy_origen: datos_sinteticos
+  baseline_madrid_origen: contratos_publicos_ayuntamiento_madrid
+  baseline_madrid: artefacto_saneado; pruebas_locales_15_de_15; commits_publicados_9fdb538_y_e0cb8a9; Render_activo_commit_e0cb8a9
+mcp:
+  estado: "a_medias: /mcp sin token 401 (No autorizado) el 09/12/2026; 3 herramientas en main.py; sin prueba de agente conectado"
+  url: https://sacha-aponte-modelo.onrender.com/mcp
+  herramienta_madrid_local: llamada_autenticada_validada_con_token_efimero
+  prueba_publica: peticion_anonima_401; llamada_autenticada_no_verificada
+agente:
+  estado: "sin_empezar: sin codigo ni URL (revisado 09/12/2026)"
+seguridad:
+  estado: "a_medias: sin secretos en arbol ni historial de ambos repos (09/12/2026); CSV en refs locales de agente por revisar"
+placsp:
+  estado: enero_2025_lote_corregido_387_candidatas_0_aptas_con_criterio_vigente
+  ultima_consulta: "03/12/2026"
+  primera_pagina:
+    perfiles: "215 entradas; 3 CPV candidatos; 1 con datos minimos antes del filtro ES"
+    agregadas: "9 entradas; 0 candidatos; 18 tombstones"
+    menores: "227 entradas; 6 con datos minimos antes del filtro ES"
+  historico:
+    periodo: "enero 2025; perfiles"
+    filas_resultado_normalizadas_deduplicadas: 43008
+    entradas_atom_unicas: 30446
+    expedientes_unicos: 27993
+    filas_7934_ES_fecha_adjudicatario_importe_neto_EUR: 387
+    award_contract_id_presentes_en_filas_filtradas: 0
+    filas_aptas_con_criterio_vigente: 0
+    filtros_secuenciales: "CPV/tipo servicio 647; ES 646; fecha valida 425; adjudicatario 401; EUR 401; importe neto positivo 387; resultado 8/9 387"
+    award_lot_id_presentes: 179
+    filas_sin_award_lot_id: 208
+    pares_expediente_lote_unicos: 131
+    pares_expediente_lote_repetidos: 12
+    filas_en_pares_repetidos: 60
+    referencias_lote_coincidentes_con_xml: "179 de 179"
+    muestras_xml_multilote: "3 expedientes; 10 de 10 referencias coincidentes"
+    expedientes_con_multiples_resultados: 50
+    expedientes_con_lotes: 187
+    codigos_resultado_observados: "8 adjudicado; 9 formalizado (codelist CODICE; acceso directo a la página oficial pendiente)"
+    adjudicaciones_confirmadas: 0_con_criterio_vigente
+    candidatos_basicos_79416: 5
+    recuento_previo_203: "no reproducible; script/snapshot previo no conservado"
+    ubicacion_ejecucion: "646 de 647 filas 7934 en ES"
+    alcance_primer_modelo: "7934xxxx; 79416xxxx aparte"
+    filtro_geografico: "ubicacion de ejecucion ES"
+    meses_adicionales_procesados: 0
+    validacion: "mapeo XML de lote corregido y validado; 12 pares repetidos sin resolver; award_contract_id ausente; homogeneidad y evaluacion temporal pendientes"
+  supabase: "sin_credenciales; esquema_y_sync_preparados_no_aplicados"
+  entrenamiento: detenido_cero_filas_aptas_con_criterio_vigente
+  modelo_anterior: conservado
+madrid:
+  estado: baseline_experimental_publicado_en_Render;_apto_solo_para_demo_experimental
+  ultima_extraccion: "03/12/2026"
+  fuente: https://datos.madrid.es/dataset/300253-0-contratos-actividad-menores
+  recursos_csv_http_200: 4
+  filas_csv: 19936
+  registros_unicos: 19936
+  duplicados_por_registro: 0
+  servicios_validos: 11895
+  supabase: estado_remoto_no_verificable_sin_credenciales
+  entrenamiento:
+    seleccion_train: "2021-2023; 3531 servicios"
+    validacion: "2024; 3278 servicios"
+    calibracion_intervalo: "2025; 2927 servicios"
+    prueba_independiente: "2026 parcial; 2159 servicios"
+    baseline_comparables_test_mae_eur: 4130.55
+    baseline_comparables_test_rmse_eur: 7522.54
+    baseline_comparables_test_wape_pct: 54.38
+    ridge_test_mae_eur: 4091.89
+    ridge_test_wape_pct: 53.87
+    ridge_mejora_mae_test_eur: 38.66
+    ridge_bootstrap_95_pct_mae_eur: "-109.33 a 178.34; incluye cero"
+    recomendacion: baseline_solo_orientativo; no_desplegar
+  reporte: apps/Sacha-Aponte/modelo/evaluacion_madrid_03-12-2026.json
+  modelo_publicado_anterior: conservado_sin_cambios
+  artefacto_experimental: apps/Sacha-Aponte/modelo/modelo_madrid_baseline_v1.joblib
+  contratos_supabase_dry_run: 19936
+  contratos_supabase_importados: 0
+  recuento_supabase_remoto: no_verificable
+auditoria_final:
+  fecha: "04/12/2026"
+  vercel: http_200_pagina_conceptual_sin_formulario_ni_login
+  render: health_info_y_predict_madrid_http_200;_info_confirma_version_y_hash;_predict_legado_http_200
+  supabase: no_verificable_sin_credenciales
+  artefacto_madrid: saneado_hash_448A189FD7A4351DD2FBD2BDD1EE13458F501C30979CFDC0B25F93D8ABABDC61
+  campos_artefacto: description_normalised; award_amount_gross_eur; award_date; registration_id; object_description; source_url
+  versionado_stage: commits_9fdb538_y_e0cb8a9_publicados_en_main
+  p0_1: artefacto_saneado_versionado_y_publicado_en_github
+  p0_4: commit_e0cb8a9_desplegado_y_verificado_en_render
+  pruebas_p0_1: "15 pruebas locales de API, MCP, serialización segura, contratos y evaluación"
+  web_local: peticion_real_al_api_local_validada_tras_recarga
+  despliegues_o_escrituras: "Render desplegado manualmente; Vercel sin cambios; sin escrituras SQL en Supabase"
+  hash_artifact_local: "448A189FD7A4351DD2FBD2BDD1EE13458F501C30979CFDC0B25F93D8ABABDC61"
+  render_modelo_madrid_publicado: true
+  vercel_formulario_publicado: false
+  supabase_importacion_realizada: false
+  mcp_autenticado_remoto: false
+integracion_04_12_2026:
+  app_repo_commit: e0cb8a90a61fb7f4c360adbff4066126bd9b8aa2
+  app_repo_main_publicado: true
+  pruebas_locales: 15_de_15
+  render: "deploy dep-dc9998eq1p3s73cteaig Live sobre e0cb8a9; health 200; info 200 version madrid-comparable-median-v1 y SHA-256 448A189FD7A4351DD2FBD2BDD1EE13458F501C30979CFDC0B25F93D8ABABDC61; predict/madrid valido 200; invalido 422; sin comparables 200 sin estimacion; predict legado 200"
+  vercel: "HTTP 200; sigue publicada la página conceptual, sin formulario ni login"
+  supabase: "sin credenciales de entorno; no se ejecutó SQL ni se consultó/modificó la base"
+  mcp: "anónimo HTTP 401; herramienta autenticada probada solo localmente"
+  paneles_despliegue: "Render verificado; el auto-deploy figura On Commit pero no se identificó por qué no disparó; deploy manual exitoso. Vercel no verificado ni modificado"
